@@ -143,6 +143,40 @@
             gap: 20px;
             align-items: start;
         }
+        /*Analytics Section */
+        .analytics-section {
+            margin: 25px 0;
+        }
+        .analytics-section h2 {
+            font-size: 21px;
+            margin-bottom: 6px;
+        }
+        .analytics-subtitle {
+            color: var(--muted);
+            font-size: 13px;
+            margin-bottom: 18px;
+        }
+        .analytics-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+        }
+        .analytics-grid .card {
+            mn-width: 0;
+            padding: 20px;
+        }
+        .analytics-grid canvas {
+            width: 100% !important;
+            max-height: 280px;
+        }
+        @media(max-width: 700px) {
+            .analytics-grid {
+                grid-template-columns: 1fr;
+            }
+            .analytics-grid .card:last-child {
+                grid-column: auto;
+            }
+        }
 
         .left-column {
             display: flex;
@@ -436,6 +470,7 @@
             }
         }
     </style>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 
 <body>
@@ -487,7 +522,31 @@
             </div>
         </div>
 
-    </div>
+    </div>  <!-- stats-grid ends -->
+
+    <!-- Monthly Expense Analytics -->
+     <div class="analytics-section">
+
+        <h2>📊 Financial Analytics</h2>
+
+        <p class="analytics-subtitle">
+            Understand where your money goes.
+        </p>
+        <div class="analytics-grid">
+            <div class="card">
+                <h3>Monthly Expense</h3>
+                <canvas id="monthlyExpenseChart"></canvas>
+            </div>
+            <div class="card">
+                <h3>Spending by Category</h3>
+                <canvas id="categoryChart"></canvas>
+            </div>
+            <div class="card">
+                <h3>Income vs Expense</h3>
+                <canvas id="incomeExpenseChart"></canvas>
+            </div>
+        </div>
+     </div>
 
     <!-- Main Section -->
 
@@ -1306,7 +1365,160 @@
     // =====================================
     // DISPLAY DASHBOARD
     // =====================================
+// Monthly Expense Analytics Chart 
+// ================= ANALYTICS CHARTS START =================
 
+let monthlyExpenseChart = null;
+let categoryChart = null;
+let incomeExpenseChart = null;
+
+// 1. Monthly Expense Bar Chart
+function renderMonthlyExpenseChart() {
+    const labels = [];
+    const monthlyTotals = [];
+    const now = new Date();
+
+    for (let i = 5; i >= 0; i--) {
+        const date = new Date(now.getFullYear(), now.getMonth() - i, 1);
+        const month = date.getMonth();
+        const year = date.getFullYear();
+
+        labels.push(date.toLocaleString('en-IN', { month: 'short' }));
+
+        const total = transactions
+            .filter(t => {
+                const [txYear, txMonth] = t.date.split('-').map(Number);
+                return t.type === 'expense' && (txMonth - 1) === month && txYear === year;
+            })
+            .reduce((sum, t) => sum + Number(t.amount), 0);
+
+        monthlyTotals.push(total);
+    }
+
+    const canvas = document.getElementById('monthlyExpenseChart');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+
+    if (monthlyExpenseChart) monthlyExpenseChart.destroy();
+
+    monthlyExpenseChart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: labels,
+            datasets: [{
+                label: 'Monthly Expense (₹)',
+                data: monthlyTotals,
+                backgroundColor: '#6366f1',
+                borderRadius: 8
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: { legend: { labels: { color: '#f8fafc' } } },
+            scales: {
+                x: { ticks: { color: '#94a3b8' }, grid: { display: false } },
+                y: { beginAtZero: true, ticks: { color: '#94a3b8' }, grid: { color: 'rgba(255,255,255,0.08)' } }
+            }
+        }
+    });
+}
+
+// 2. Spending by Category Donut Chart
+function renderCategoryChart() {
+    const catTotals = {};
+    transactions
+        .filter(t => t.type === 'expense')
+        .forEach(t => {
+            catTotals[t.category] = (catTotals[t.category] || 0) + Number(t.amount);
+        });
+
+    const labels = Object.keys(catTotals);
+    const data = Object.values(catTotals);
+
+    const canvas = document.getElementById('categoryChart');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+
+    if (categoryChart) categoryChart.destroy();
+
+    categoryChart = new Chart(ctx, {
+        type: 'doughnut',
+        data: {
+            labels: labels.length ? labels : ['No Expense'],
+            datasets: [{
+                data: data.length ? data : [1],
+                backgroundColor: ['#6366f1', '#10b981', '#f43f5e', '#f59e0b', '#8b5cf6', '#06b6d4', '#64748b'],
+                borderWidth: 2,
+                borderColor: '#151b2b'
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: { position: 'bottom', labels: { color: '#f8fafc', padding: 12 } }
+            }
+        }
+    });
+}
+
+// 3. Income vs Expense Comparison Chart
+function renderIncomeExpenseChart() {
+    const labels = [];
+    const incData = [];
+    const expData = [];
+    const now = new Date();
+
+    for (let i = 5; i >= 0; i--) {
+        const date = new Date(now.getFullYear(), now.getMonth() - i, 1);
+        const month = date.getMonth();
+        const year = date.getFullYear();
+
+        labels.push(date.toLocaleString('en-IN', { month: 'short' }));
+
+        const monthlyInc = transactions
+            .filter(t => {
+                const [txYear, txMonth] = t.date.split('-').map(Number);
+                return t.type === 'income' && (txMonth - 1) === month && txYear === year;
+            })
+            .reduce((sum, t) => sum + Number(t.amount), 0);
+
+        const monthlyExp = transactions
+            .filter(t => {
+                const [txYear, txMonth] = t.date.split('-').map(Number);
+                return t.type === 'expense' && (txMonth - 1) === month && txYear === year;
+            })
+            .reduce((sum, t) => sum + Number(t.amount), 0);
+
+        incData.push(monthlyInc);
+        expData.push(monthlyExp);
+    }
+
+    const canvas = document.getElementById('incomeExpenseChart');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+
+    if (incomeExpenseChart) incomeExpenseChart.destroy();
+
+    incomeExpenseChart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: labels,
+            datasets: [
+                { label: 'Income (₹)', data: incData, backgroundColor: '#10b981', borderRadius: 6 },
+                { label: 'Expense (₹)', data: expData, backgroundColor: '#f43f5e', borderRadius: 6 }
+            ]
+        },
+        options: {
+            responsive: true,
+            plugins: { legend: { labels: { color: '#f8fafc' } } },
+            scales: {
+                x: { ticks: { color: '#94a3b8' }, grid: { display: false } },
+                y: { beginAtZero: true, ticks: { color: '#94a3b8' }, grid: { color: 'rgba(255,255,255,0.08)' } }
+            }
+        }
+    });
+}
+// ================= ANALYTICS CHARTS END =================
     function render() {
 
         // Calculate Income
@@ -1461,6 +1673,9 @@
         renderSavingSuggestions(monthlyTransactions, monthlyExpense);
 
         renderSavingGoals();
+        renderMonthlyExpenseChart();
+        renderCategoryChart();
+        renderIncomeExpenseChart();
 
 
         // Search and Filter
@@ -1538,7 +1753,6 @@
                 del.className = 'del-btn';
                 del.textContent = '✕';
                 del.title = 'Delete transaction';
-
                 del.addEventListener('click', () => {
                     deleteTx(t.id);
                 });
@@ -1577,3 +1791,4 @@
 
 </body>
 </html>
+
