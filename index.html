@@ -5,524 +5,327 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- SEO & Social Meta Tags -->
     <title>FinFlow | Smart Expense Tracker & Life Energy</title>
-    <meta name="description" content="FinFlow is a sleek, modern expense tracker with AI roasts, SMS auto-paste, Life Energy Calculator, and cloud sync.">
+    <meta name="description" content="FinFlow is a sleek, modern fintech expense tracker with Savage Fufaji AI roasts, SMS auto-paste, Life Energy Calculator, and cloud sync.">
     <meta name="keywords" content="FinFlow, expense tracker, smart budget manager, financial fufaji, life energy calculator, track daily expenses">
     <meta name="author" content="Aman Kumar">
     <meta name="robots" content="index, follow">
     <meta property="og:title" content="FinFlow | Smart Expense Tracker">
-    <meta property="og:description" content="Track expenses, budget smartly, and get roasted by Financial Fufaji!">
+    <meta property="og:description" content="Track expenses, budget smartly, and calculate your life hours spent with FinFlow!">
     <meta property="og:type" content="website">
     
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <style>
         :root {
-            --bg: #0b0f19;
-            --card: rgba(255,255,255,0.05);
-            --border: rgba(255,255,255,0.1);
+            --bg: #090d16;
+            --card: rgba(21, 27, 43, 0.7);
+            --border: rgba(255, 255, 255, 0.08);
+            --border-hover: rgba(99, 102, 241, 0.3);
             --text: #f8fafc;
             --muted: #94a3b8;
             --accent: #6366f1;
+            --accent-hover: #4f46e5;
             --green: #10b981;
             --red: #f43f5e;
             --amber: #f59e0b;
+            --radius-lg: 18px;
+            --radius-md: 12px;
+            --radius-sm: 8px;
         }
+
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: 'Inter', sans-serif;
+            font-family: 'Plus Jakarta Sans', sans-serif;
         }
+
         body {
-            background: radial-gradient(circle at top left, #1e1b4b, var(--bg) 50%);
+            background-color: var(--bg);
+            background-image: 
+                radial-gradient(circle at 10% 10%, rgba(99, 102, 241, 0.12) 0, transparent 40%),
+                radial-gradient(circle at 90% 90%, rgba(244, 63, 94, 0.08) 0, transparent 40%);
             color: var(--text);
             min-height: 100vh;
-            padding: 24px;
+            padding: 20px 16px;
         }
+
         .app {
-            max-width: 1100px;
+            max-width: 1300px;
             margin: auto;
         }
+
+        /* Top Header */
         header {
             display: flex;
             justify-content: space-between;
             align-items: center;
+            background: var(--card);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--border);
+            padding: 14px 22px;
+            border-radius: var(--radius-lg);
+            margin-bottom: 20px;
             flex-wrap: wrap;
             gap: 12px;
-            margin-bottom: 24px;
         }
+
         .brand {
-            font-size: 26px;
-            font-weight: 700;
-            background: linear-gradient(to right, #818cf8, #c084fc);
+            font-size: 24px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #a5b4fc, #6366f1);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 8px;
         }
+
         .header-actions {
             display: flex;
             gap: 10px;
-            flex-wrap: wrap;
             align-items: center;
+            flex-wrap: wrap;
         }
+
         button {
             cursor: pointer;
+            font-family: inherit;
         }
+
         .btn-outline {
-            background: var(--card);
+            background: rgba(255, 255, 255, 0.04);
             border: 1px solid var(--border);
             color: var(--text);
-            padding: 9px 14px;
-            border-radius: 8px;
+            padding: 8px 14px;
+            border-radius: var(--radius-sm);
             font-size: 13px;
+            font-weight: 600;
             transition: 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
         }
+
         .btn-outline:hover {
-            background: rgba(255,255,255,0.12);
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--border-hover);
+            transform: translateY(-1px);
         }
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-            gap: 16px;
-            margin-bottom: 24px;
-        }
-        .card {
-            background: var(--card);
-            border: 1px solid var(--border);
-            backdrop-filter: blur(12px);
-            border-radius: 16px;
-            padding: 20px;
-        }
-        .stat-label {
-            color: var(--muted);
-            font-size: 13px;
-            margin-bottom: 10px;
-        }
-        .stat-value {
-            font-size: 26px;
-            font-weight: 700;
-            overflow-wrap: anywhere;
-        }
-        .green { color: var(--green); }
-        .red { color: var(--red); }
-        .budget-remaining {
-            color: var(--muted);
-            font-size: 12px;
-            margin-top: 8px;
-        }
-        .budget-bar-bg {
-            width: 100%;
-            height: 8px;
-            background: rgba(255,255,255,0.1);
-            border-radius: 99px;
-            overflow: hidden;
-            margin-top: 12px;
-        }
-        .budget-bar-fill {
-            height: 100%;
-            width: 0%;
-            background: var(--green);
-            transition: 0.3s;
-        }
-        .main-grid {
-            display: grid;
-            grid-template-columns: 360px 1fr;
-            gap: 20px;
-            align-items: start;
-        }
-        .analytics-section {
-            margin: 25px 0;
-        }
-        .analytics-section h2 {
-            font-size: 21px;
-            margin-bottom: 6px;
-        }
-        .analytics-subtitle {
-            color: var(--muted);
-            font-size: 13px;
-            margin-bottom: 18px;
-        }
-        .analytics-grid {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 20px;
-        }
-        .analytics-grid .card {
-            min-width: 0;
-            padding: 20px;
-        }
-        .analytics-grid .card:last-child {
-            grid-column: span 2;
-        }
-        .analytics-grid canvas {
-            width: 100% !important;
-            max-height: 280px;
-        }
-        @media(max-width: 700px) {
-            .analytics-grid {
-                grid-template-columns: 1fr;
-            }
-            .analytics-grid .card:last-child {
-                grid-column: auto;
-            }
-        }
-        .left-column {
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-            min-width: 0;
-        }
-        @media(max-width: 850px) {
-            .main-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-        h3 {
-            font-size: 16px;
-            margin-bottom: 16px;
-        }
-        h4 {
-            font-size: 14px;
-        }
-        .form-group {
-            margin-bottom: 14px;
-        }
-        label {
-            display: block;
-            font-size: 12px;
-            color: var(--muted);
-            margin-bottom: 6px;
-        }
-        input, select {
-            width: 100%;
-            padding: 11px 12px;
-            border-radius: 10px;
-            border: 1px solid var(--border);
-            background: #151b2b;
-            color: var(--text);
-            font-size: 14px;
-            outline: none;
-        }
-        input:focus, select:focus {
-            border-color: var(--accent);
-        }
-        input::placeholder {
-            color: #64748b;
-        }
-        input[type="date"]::-webkit-calendar-picker-indicator {
-            filter: invert(1);
-        }
-        .type-toggle {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 8px;
-            margin-bottom: 14px;
-        }
-        .type-btn {
-            padding: 11px;
-            border-radius: 10px;
-            border: 1px solid var(--border);
-            background: rgba(0,0,0,0.2);
-            color: var(--muted);
-            font-weight: 600;
-        }
-        .type-btn.active.expense {
-            background: rgba(244,63,94,0.2);
-            border-color: var(--red);
-            color: var(--red);
-        }
-        .type-btn.active.income {
-            background: rgba(16,185,129,0.2);
-            border-color: var(--green);
-            color: var(--green);
-        }
-        .submit-btn {
-            width: 100%;
-            padding: 13px;
-            border: none;
-            border-radius: 10px;
-            background: linear-gradient(135deg, #6366f1, #8b5cf6);
-            color: white;
-            font-weight: 600;
-            margin-top: 6px;
-            font-size: 14px;
-        }
-        .submit-btn:hover {
-            opacity: 0.9;
-        }
-        .cat-item {
-            margin-bottom: 15px;
-        }
-        .cat-header {
-            display: flex;
-            justify-content: space-between;
-            gap: 8px;
-            font-size: 12px;
-            margin-bottom: 6px;
-        }
-        .cat-bar-bg {
-            height: 7px;
-            background: rgba(255,255,255,0.08);
-            border-radius: 99px;
-            overflow: hidden;
-        }
-        .cat-bar-fill {
-            height: 100%;
-            background: linear-gradient(to right, #6366f1, #a855f7);
-        }
-        .list-controls {
-            display: flex;
-            gap: 10px;
-            margin-bottom: 14px;
-        }
-        .tx-list {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            max-height: 400px;
-            overflow-y: auto;
-            padding-right: 4px;
-        }
-        .tx-item {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 10px;
-            background: rgba(255,255,255,0.03);
-            border: 1px solid var(--border);
-            padding: 12px;
-            border-radius: 12px;
-        }
-        .tx-left {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            min-width: 0;
-        }
-        .tx-badge {
-            width: 38px;
-            height: 38px;
-            flex-shrink: 0;
-            border-radius: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 18px;
-            background: rgba(255,255,255,0.07);
-        }
-        .tx-title {
-            font-size: 13px;
-            font-weight: 600;
-            overflow-wrap: anywhere;
-        }
-        .tx-meta {
-            font-size: 11px;
-            color: var(--muted);
-            margin-top: 4px;
-        }
-        .tx-right {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            flex-shrink: 0;
-        }
-        .tx-amt {
-            font-weight: 700;
-            font-size: 13px;
-        }
-        .del-btn {
-            background: transparent;
-            border: none;
-            color: var(--muted);
-            font-size: 17px;
-        }
-        .del-btn:hover {
-            color: var(--red);
-        }
-        .empty {
-            text-align: center;
-            color: var(--muted);
-            font-size: 13px;
-            padding: 25px 0;
-        }
-        .goal-item {
-            margin-top: 15px;
-            padding: 15px;
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            background: rgba(255,255,255,0.02);
-        }
-        .goal-item h4 {
-            margin-bottom: 10px;
-        }
-        .goal-item p {
-            color: var(--muted);
-            font-size: 12px;
-            margin: 8px 0;
-        }
-        .goal-progress-bg {
-            height: 9px;
-            width: 100%;
-            background: rgba(255,255,255,0.1);
-            border-radius: 20px;
-            overflow: hidden;
-            margin: 12px 0;
-        }
-        .goal-progress-fill {
-            height: 100%;
-            background: linear-gradient(to right, #10b981, #34d399);
-            border-radius: 20px;
-            transition: width 0.4s ease;
-        }
-        .goal-actions {
-            display: flex;
-            gap: 8px;
-            flex-wrap: wrap;
-            margin-top: 12px;
-        }
-        .goal-actions button {
-            padding: 8px 10px;
-            border-radius: 7px;
-            border: 1px solid var(--border);
-            background: var(--card);
-            color: var(--text);
-            font-size: 11px;
-        }
-        .goal-actions button:hover {
-            background: rgba(255,255,255,0.12);
-        }
-        .suggestion {
-            font-size: 13px;
-            line-height: 1.7;
-            margin-bottom: 10px;
-            color: var(--text);
-        }
-        @media(max-width: 500px) {
-            body { padding: 14px; }
-            .list-controls { flex-direction: column; }
-            .tx-item { flex-wrap: wrap; }
-            .stat-value { font-size: 23px; }
-        }
-        
-        /* Profile Dropdown Styling */
+
+        /* Modern Profile Dropdown */
         .profile-menu-container {
             position: relative;
             display: inline-block;
         }
+
         .profile-trigger {
             display: flex;
             align-items: center;
             gap: 8px;
-            padding: 5px 12px;
+            padding: 5px 12px 5px 6px;
             background: rgba(255, 255, 255, 0.05);
             border: 1px solid var(--border);
             border-radius: 30px;
             cursor: pointer;
-            user-select: none;
             transition: 0.2s ease;
         }
+
         .profile-trigger:hover {
             background: rgba(255, 255, 255, 0.1);
             border-color: var(--accent);
         }
+
         .profile-trigger img {
             width: 28px;
             height: 28px;
             border-radius: 50%;
             object-fit: cover;
-            background: rgba(255,255,255,0.1);
+            border: 2px solid var(--accent);
         }
+
         .profile-trigger span {
             font-size: 13px;
-            font-weight: 500;
+            font-weight: 600;
         }
+
         .profile-dropdown {
             display: none;
             position: absolute;
             right: 0;
             top: calc(100% + 10px);
-            width: 230px;
+            width: 220px;
             background: #151b2b;
             border: 1px solid var(--border);
-            border-radius: 14px;
+            border-radius: var(--radius-md);
             padding: 12px;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
             z-index: 1000;
         }
+
         .profile-dropdown.active {
             display: block;
-            animation: dropdownFadeIn 0.15s ease-out;
+            animation: fadeIn 0.15s ease-out;
         }
-        @keyframes dropdownFadeIn {
+
+        @keyframes fadeIn {
             from { opacity: 0; transform: translateY(-6px); }
             to { opacity: 1; transform: translateY(0); }
         }
-        .dropdown-user-info {
-            padding: 4px 6px;
-        }
+
         .dropdown-email {
-            font-size: 12px;
-            color: var(--text);
+            font-size: 11px;
+            color: var(--muted);
             word-break: break-all;
-            font-weight: 500;
-            margin: 0 0 4px 0;
+            margin-bottom: 4px;
         }
+
         .dropdown-status {
             font-size: 10px;
             color: var(--green);
-            font-weight: 600;
+            font-weight: 700;
         }
+
         .dropdown-divider {
             height: 1px;
             background: var(--border);
             margin: 10px 0;
         }
+
         .dropdown-logout-btn {
             width: 100%;
-            padding: 8px 10px;
+            padding: 8px;
             background: rgba(244, 63, 94, 0.1);
             border: 1px solid rgba(244, 63, 94, 0.3);
             color: var(--red);
-            border-radius: 8px;
+            border-radius: var(--radius-sm);
             font-size: 12px;
             font-weight: 600;
-            cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
             gap: 6px;
             transition: 0.2s;
         }
+
         .dropdown-logout-btn:hover {
             background: var(--red);
             color: #fff;
         }
 
-        /* Financial Fufaji Styling */
-        .fufaji-card {
-            border: 1px solid rgba(245,158,11,0.3);
-            background: linear-gradient(180deg, rgba(245,158,11,0.08), rgba(255,255,255,0.03));
+        /* Top 4 Stats Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 16px;
+            margin-bottom: 22px;
         }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            backdrop-filter: blur(12px);
+            border-radius: var(--radius-lg);
+            padding: 18px;
+            transition: border-color 0.2s;
+        }
+
+        .card:hover {
+            border-color: var(--border-hover);
+        }
+
+        .stat-label {
+            color: var(--muted);
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+
+        .stat-value {
+            font-size: 24px;
+            font-weight: 800;
+        }
+
+        .green { color: var(--green); }
+        .red { color: var(--red); }
+
+        .budget-bar-bg {
+            width: 100%;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 99px;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+
+        .budget-bar-fill {
+            height: 100%;
+            width: 0%;
+            background: var(--green);
+            transition: width 0.4s ease;
+        }
+
+        /* PERFECT 2-COLUMN BALANCED DASHBOARD LAYOUT */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 430px 1fr;
+            gap: 20px;
+            align-items: start;
+        }
+
+        @media (max-width: 1024px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .col-left, .col-right {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        h3 {
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Financial Fufaji (Hero Placement) */
+        .fufaji-card {
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.1), rgba(244, 63, 94, 0.05));
+            border: 1px solid rgba(245, 158, 11, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
         .fufaji-badge {
             font-size: 9px;
             background: var(--red);
             color: #fff;
-            padding: 3px 7px;
+            padding: 2px 8px;
             border-radius: 99px;
-            vertical-align: middle;
+            font-weight: 800;
             letter-spacing: 0.5px;
         }
+
         .fufaji-box {
             display: flex;
             gap: 12px;
             align-items: flex-start;
         }
+
         .fufaji-avatar {
-            font-size: 42px;
-            line-height: 1;
-            background: rgba(255,255,255,0.07);
-            width: 56px;
-            height: 56px;
+            font-size: 34px;
+            background: rgba(255, 255, 255, 0.07);
+            width: 50px;
+            height: 50px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -530,315 +333,426 @@
             flex-shrink: 0;
             border: 1px solid var(--border);
         }
+
         .fufaji-bubble {
             flex: 1;
-            background: #151b2b;
+            background: rgba(11, 15, 25, 0.6);
             border: 1px solid var(--border);
-            border-radius: 12px;
+            border-radius: var(--radius-md);
             padding: 12px;
-            min-width: 0;
         }
+
         #fufaji-text {
             font-size: 13px;
-            line-height: 1.6;
-            min-height: 40px;
-            transition: opacity 0.2s;
+            line-height: 1.5;
+            min-height: 38px;
+            font-style: italic;
         }
+
         .savage-meter-bg {
-            height: 6px;
-            background: rgba(255,255,255,0.1);
+            height: 5px;
+            background: rgba(255, 255, 255, 0.1);
             border-radius: 99px;
             overflow: hidden;
             margin: 10px 0 6px 0;
         }
+
         .savage-meter-fill {
             height: 100%;
             width: 0%;
             background: var(--green);
-            border-radius: 99px;
-            transition: width 0.5s ease;
+            transition: width 0.4s ease;
         }
-        .savage-label {
-            font-size: 11px;
-            color: var(--muted);
-            font-weight: 600;
-        }
+
         .fufaji-footer {
             display: flex;
             justify-content: space-between;
             align-items: center;
             gap: 8px;
             flex-wrap: wrap;
-            margin-top: 4px;
         }
+
         .fufaji-btn {
-            background: var(--card);
+            background: rgba(255, 255, 255, 0.06);
             border: 1px solid var(--border);
-            border-radius: 8px;
-            padding: 6px 9px;
-            font-size: 13px;
-        }
-        .fufaji-btn:hover {
-            background: rgba(255,255,255,0.12);
-        }
-        .fufaji-btn-main {
-            background: rgba(245,158,11,0.15);
-            border: 1px solid rgba(245,158,11,0.4);
-            color: var(--amber);
-            border-radius: 8px;
-            padding: 6px 10px;
+            border-radius: var(--radius-sm);
+            padding: 5px 8px;
             font-size: 12px;
-            font-weight: 600;
+            color: #fff;
         }
+
+        .fufaji-btn-main {
+            background: rgba(245, 158, 11, 0.15);
+            border: 1px solid rgba(245, 158, 11, 0.4);
+            color: var(--amber);
+            border-radius: var(--radius-sm);
+            padding: 5px 10px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
         .fufaji-btn-main:hover {
             background: var(--amber);
             color: #000;
         }
 
-        /* Magic SMS Modal Styling */
+        /* Form Inputs */
+        .form-group {
+            margin-bottom: 12px;
+        }
+
+        label {
+            display: block;
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--muted);
+            margin-bottom: 5px;
+            text-transform: uppercase;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border);
+            background: #111726;
+            color: var(--text);
+            font-size: 13px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        input:focus, select:focus {
+            border-color: var(--accent);
+        }
+
+        input[type="date"]::-webkit-calendar-picker-indicator {
+            filter: invert(1);
+        }
+
+        .type-toggle {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .type-btn {
+            padding: 9px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border);
+            background: rgba(0, 0, 0, 0.2);
+            color: var(--muted);
+            font-weight: 700;
+            font-size: 12px;
+        }
+
+        .type-btn.active.expense {
+            background: rgba(244, 63, 94, 0.2);
+            border-color: var(--red);
+            color: var(--red);
+        }
+
+        .type-btn.active.income {
+            background: rgba(16, 185, 129, 0.2);
+            border-color: var(--green);
+            color: var(--green);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 11px;
+            border: none;
+            border-radius: var(--radius-md);
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            color: white;
+            font-weight: 700;
+            font-size: 13px;
+            transition: opacity 0.2s;
+        }
+
+        .submit-btn:hover {
+            opacity: 0.9;
+        }
+
+        /* Life Energy Box */
+        .life-energy-box {
+            background: linear-gradient(135deg, rgba(251, 191, 36, 0.08), rgba(99, 102, 241, 0.04));
+            border: 1px solid rgba(251, 191, 36, 0.25);
+        }
+
+        .wage-config-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .hourly-wage-display {
+            background: rgba(11, 15, 25, 0.7);
+            border-radius: var(--radius-sm);
+            padding: 10px 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px dashed rgba(251, 191, 36, 0.3);
+            margin-bottom: 12px;
+        }
+
+        .hourly-wage-display .wage {
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: #fbbf24;
+        }
+
+        .life-stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .life-stat-mini {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 10px;
+            text-align: center;
+        }
+
+        .life-stat-mini .num {
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: #38bdf8;
+        }
+
+        .life-stat-mini .sub {
+            font-size: 10px;
+            color: var(--muted);
+            margin-top: 2px;
+        }
+
+        .purchase-simulator {
+            background: rgba(11, 15, 25, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: var(--radius-sm);
+            padding: 10px;
+        }
+
+        .simulator-row {
+            display: flex;
+            gap: 8px;
+        }
+
+        .simulator-result {
+            margin-top: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #fb7185;
+            display: none;
+            line-height: 1.4;
+        }
+
+        /* Right Column Components */
+        .list-controls {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .tx-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            max-height: 380px;
+            overflow-y: auto;
+            padding-right: 4px;
+        }
+
+        .tx-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border);
+            padding: 10px 14px;
+            border-radius: var(--radius-md);
+            transition: 0.2s;
+        }
+
+        .tx-item:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .tx-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+        }
+
+        .tx-badge {
+            width: 34px;
+            height: 34px;
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        .tx-title {
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .tx-meta {
+            font-size: 11px;
+            color: var(--muted);
+        }
+
+        .tx-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .tx-amt {
+            font-weight: 700;
+            font-size: 13px;
+        }
+
+        .tx-life-tag {
+            font-size: 11px;
+            padding: 2px 7px;
+            border-radius: 20px;
+            background: rgba(251, 191, 36, 0.15);
+            color: #fbbf24;
+            font-weight: 700;
+        }
+
+        .del-btn {
+            background: transparent;
+            border: none;
+            color: var(--muted);
+            font-size: 15px;
+        }
+
+        .del-btn:hover {
+            color: var(--red);
+        }
+
+        /* 2-Column Mini Grid for Insights & Categories */
+        .right-subgrid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        @media (max-width: 768px) {
+            .right-subgrid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .cat-item {
+            margin-bottom: 12px;
+        }
+
+        .cat-header {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            margin-bottom: 5px;
+        }
+
+        .cat-bar-bg {
+            height: 6px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 99px;
+            overflow: hidden;
+        }
+
+        .cat-bar-fill {
+            height: 100%;
+            background: linear-gradient(to right, #6366f1, #a855f7);
+        }
+
+        /* Analytics Chart Grid */
+        .charts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 16px;
+        }
+
+        .charts-grid canvas {
+            width: 100% !important;
+            max-height: 220px;
+        }
+
+        /* SMS Modal */
         .sms-magic-btn {
-            background: linear-gradient(135deg,#06b6d4,#6366f1);
+            background: linear-gradient(135deg, #06b6d4, #6366f1);
             border: none;
             color: #fff;
             font-size: 11px;
             font-weight: 700;
-            padding: 6px 11px;
+            padding: 5px 10px;
             border-radius: 99px;
-            cursor: pointer;
-            white-space: nowrap;
         }
-        .sms-magic-btn:hover {
-            opacity: 0.9;
-            transform: scale(1.03);
-        }
+
         .sms-modal-overlay {
             display: none;
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0,0,0,0.7);
-            backdrop-filter: blur(4px);
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(5px);
             z-index: 2000;
             align-items: center;
             justify-content: center;
             padding: 16px;
         }
-        .sms-modal-overlay.open {
-            display: flex;
-        }
+
+        .sms-modal-overlay.open { display: flex; }
+
         .sms-modal {
             background: #151b2b;
             border: 1px solid var(--border);
-            border-radius: 16px;
+            border-radius: var(--radius-lg);
             padding: 20px;
             width: 100%;
             max-width: 440px;
-            animation: dropdownFadeIn 0.2s ease-out;
-        }
-        .sms-modal-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 10px;
-        }
-        .sms-modal-header h3 {
-            margin: 0;
-        }
-        .sms-close {
-            background: transparent;
-            border: none;
-            color: var(--muted);
-            font-size: 16px;
-        }
-        .sms-close:hover {
-            color: var(--red);
-        }
-        .sms-hint {
-            font-size: 12px;
-            color: var(--muted);
-            line-height: 1.6;
-            margin-bottom: 12px;
-        }
-        .sms-hint i {
-            color: var(--text);
-        }
-        .sms-textarea {
-            width: 100%;
-            min-height: 90px;
-            resize: vertical;
-            background: #0b0f19;
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 10px;
-            color: var(--text);
-            font-size: 13px;
-            outline: none;
-            font-family: 'Inter', sans-serif;
-        }
-        .sms-textarea:focus {
-            border-color: var(--accent);
-        }
-        .sms-preview {
-            background: rgba(16,185,129,0.1);
-            border: 1px solid rgba(16,185,129,0.3);
-            border-radius: 10px;
-            padding: 12px;
-            margin-top: 12px;
-            font-size: 13px;
-            line-height: 1.7;
-        }
-        .sms-modal-actions {
-            display: flex;
-            gap: 10px;
-            margin-top: 14px;
-        }
-        .sms-parse-btn {
-            flex: 1;
-            padding: 11px;
-            border: none;
-            border-radius: 10px;
-            background: linear-gradient(135deg,#6366f1,#8b5cf6);
-            color: #fff;
-            font-weight: 600;
-            font-size: 13px;
-        }
-        .sms-parse-btn:hover {
-            opacity: 0.9;
-        }
-        .sms-save-btn {
-            flex: 1;
-            padding: 11px;
-            border: none;
-            border-radius: 10px;
-            background: var(--green);
-            color: #fff;
-            font-weight: 600;
-            font-size: 13px;
-        }
-        .sms-save-btn:hover {
-            opacity: 0.9;
         }
 
-        /* FEATURE 3: Life Energy Calculator Styling */
-        .life-energy-box {
-            background: linear-gradient(135deg, rgba(251, 191, 36, 0.12), rgba(99, 102, 241, 0.08));
-            border: 1px solid rgba(251, 191, 36, 0.3);
-        }
-        .life-energy-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 15px;
-        }
-        .life-badge {
-            background: rgba(251, 191, 36, 0.2);
-            color: #fbbf24;
-            padding: 4px 12px;
-            border-radius: 20px;
-            font-size: 0.8rem;
-            font-weight: 700;
-        }
-        .wage-config-row {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
-            margin-bottom: 15px;
-        }
-        .input-group input {
+        .sms-textarea {
             width: 100%;
-            background: #151b2b;
+            min-height: 80px;
+            background: #0b0f19;
             border: 1px solid var(--border);
-            padding: 8px 12px;
-            border-radius: 10px;
-            color: #fff;
-            font-size: 0.85rem;
-        }
-        .hourly-wage-display {
-            background: rgba(11, 15, 25, 0.7);
-            border-radius: 10px;
-            padding: 12px;
-            margin-bottom: 15px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border: 1px dashed rgba(251, 191, 36, 0.3);
-        }
-        .hourly-wage-display .wage {
-            font-size: 1.2rem;
-            font-weight: 800;
-            color: #fbbf24;
-        }
-        .life-stats-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
-            margin-bottom: 15px;
-        }
-        .life-stat-mini {
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid var(--border);
-            border-radius: 10px;
+            border-radius: var(--radius-sm);
             padding: 10px;
+            color: var(--text);
+            font-size: 12px;
+            outline: none;
+            resize: none;
+        }
+
+        .sms-preview {
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            border-radius: var(--radius-sm);
+            padding: 10px;
+            margin-top: 10px;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .empty {
             text-align: center;
-        }
-        .life-stat-mini .num {
-            font-size: 1.2rem;
-            font-weight: 700;
-            color: #38bdf8;
-        }
-        .life-stat-mini .sub {
-            font-size: 0.75rem;
-            color: #94a3b8;
-            margin-top: 2px;
-        }
-        .purchase-simulator {
-            background: rgba(11, 15, 25, 0.5);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 10px;
-            padding: 12px;
-        }
-        .simulator-title {
-            font-size: 0.8rem;
-            font-weight: 600;
-            color: #e2e8f0;
-            margin-bottom: 8px;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-        .simulator-row {
-            display: flex;
-            gap: 8px;
-        }
-        .simulator-row input {
-            flex: 1;
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 10px;
-            color: #fff;
-            padding: 7px 10px;
-            font-size: 0.85rem;
-        }
-        .simulator-result {
-            margin-top: 8px;
-            font-size: 0.85rem;
-            font-weight: 600;
-            color: #fb7185;
-            display: none;
-            line-height: 1.5;
-        }
-        .tx-life-tag {
-            font-size: 0.75rem;
-            padding: 2px 8px;
-            border-radius: 12px;
-            background: rgba(251, 191, 36, 0.15);
-            color: #fbbf24;
-            font-weight: 600;
-            display: inline-flex;
-            align-items: center;
-            gap: 4px;
+            color: var(--muted);
+            font-size: 12px;
+            padding: 20px 0;
         }
     </style>
     
@@ -850,16 +764,19 @@
 <body>
 
 <div class="app">
+    <!-- Header -->
     <header>
-        <div class="brand">FinFlow.</div>
+        <div class="brand">
+            <i class="fa-solid fa-bolt"></i> FinFlow.
+        </div>
         <div class="header-actions">
-            <button class="btn-outline" onclick="setBudget()">Set Budget</button>
-            <button class="btn-outline" onclick="exportCSV()">Export CSV</button>
-            <button class="btn-outline" onclick="clearAll()">Reset</button>
+            <button class="btn-outline" onclick="setBudget()"><i class="fa-solid fa-bullseye"></i> Set Budget</button>
+            <button class="btn-outline" onclick="exportCSV()"><i class="fa-solid fa-file-csv"></i> Export CSV</button>
+            <button class="btn-outline" onclick="clearAll()"><i class="fa-solid fa-rotate-left"></i> Reset</button>
             
-            <!-- Google Login / Modern Profile Dropdown -->
-            <button class="btn-outline" id="btn-login" onclick="loginWithGoogle()" style="border-color: var(--accent); color: var(--text);">
-                Sign In With Google
+            <!-- Google Auth Trigger -->
+            <button class="btn-outline" id="btn-login" onclick="loginWithGoogle()" style="border-color: var(--accent); color: #fff;">
+                <i class="fa-brands fa-google"></i> Sign In With Google
             </button>
             <div id="user-profile" class="profile-menu-container" style="display: none;">
                 <div class="profile-trigger" onclick="toggleProfileMenu(event)">
@@ -879,6 +796,7 @@
         </div>
     </header>
 
+    <!-- Overview Stats Grid -->
     <div class="stats-grid">
         <div class="card">
             <div class="stat-label">Total Balance</div>
@@ -895,27 +813,42 @@
         <div class="card">
             <div class="stat-label">Monthly Budget (<span id="budget-label">₹10,000</span>)</div>
             <div class="stat-value" id="budget-pct">0%</div>
-            <div class="budget-remaining" id="budget-remaining">Remaining: ₹10,000</div>
             <div class="budget-bar-bg"><div class="budget-bar-fill" id="budget-fill"></div></div>
         </div>
     </div>
 
-    <div class="analytics-section">
-        <h2>📊 Financial Analytics</h2>
-        <p class="analytics-subtitle">Understand where your money goes.</p>
-        <div class="analytics-grid">
-            <div class="card"><h3>Monthly Expense</h3><canvas id="monthlyExpenseChart"></canvas></div>
-            <div class="card"><h3>Spending by Category</h3><canvas id="categoryChart"></canvas></div>
-            <div class="card"><h3>Income vs Expense</h3><canvas id="incomeExpenseChart"></canvas></div>
-        </div>
-    </div>
+    <!-- MAIN BALANCED 2-COLUMN DASHBOARD -->
+    <div class="dashboard-grid">
+        
+        <!-- LEFT COLUMN: Quick Action & Smart Calculators (Width: 430px) -->
+        <div class="col-left">
+            
+            <!-- 🤖 FEATURE 1: Financial Fufaji (Hero Placement) -->
+            <div class="card fufaji-card">
+                <h3>
+                    <span>🤖 Financial Fufaji</span>
+                    <span class="fufaji-badge">SAVAGE MODE</span>
+                </h3>
+                <div class="fufaji-box">
+                    <div class="fufaji-avatar">👨🏻‍🦳</div>
+                    <div class="fufaji-bubble">
+                        <p id="fufaji-text">Fufaji hisaab dekh rahe hain...</p>
+                        <div class="savage-meter-bg"><div id="savage-fill" class="savage-meter-fill"></div></div>
+                        <div class="fufaji-footer">
+                            <span id="savage-label" style="font-size: 11px; color: var(--muted); font-weight: 600;">Savage: 0%</span>
+                            <div style="display:flex; gap:6px;">
+                                <button class="fufaji-btn" onclick="speakFufaji()" title="Awaaz Suno">🔊</button>
+                                <button class="fufaji-btn-main" onclick="generateFufajiRoast(true)">🔄 Nayi Beizzati</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
 
-    <div class="main-grid">
-        <div class="left-column">
-            <!-- Add Transaction -->
+            <!-- Add Transaction Card -->
             <div class="card">
-                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
-                    <h3 style="margin:0;">Add Transaction</h3>
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+                    <h3 style="margin:0;"><i class="fa-solid fa-plus-circle"></i> Add Transaction</h3>
                     <button type="button" class="sms-magic-btn" onclick="openSMSModal()">🪄 SMS Paste</button>
                 </div>
                 <div class="type-toggle">
@@ -925,7 +858,7 @@
                 <form id="tx-form">
                     <div class="form-group">
                         <label for="title">Title</label>
-                        <input type="text" id="title" placeholder="Jaise: Canteen Chai, Metro Card" maxlength="80" required>
+                        <input type="text" id="title" placeholder="e.g. Swiggy Biryani, Metro Card" maxlength="80" required>
                     </div>
                     <div class="form-group">
                         <label for="amount">Amount (₹)</label>
@@ -947,155 +880,153 @@
                         <label for="date">Date</label>
                         <input type="date" id="date" required>
                     </div>
-                    <button type="submit" class="submit-btn">Save Entry</button>
+                    <button type="submit" class="submit-btn">+ Save Transaction</button>
                 </form>
             </div>
 
-            <!-- Category Breakdown -->
-            <div class="card">
-                <h3>Spending by Category</h3>
-                <div id="category-breakdown"></div>
-            </div>
-
-            <!-- Smart Spending Insights -->
-            <div class="card">
-                <h3>🧠 Smart Spending Insights</h3>
-                <div id="spending-insights"><div class="empty">Your spending insights will appear here.</div></div>
-            </div>
-
-            <!-- Smart Saving Suggestions -->
-            <div class="card">
-                <h3>💡 Smart Saving Suggestions</h3>
-                <div id="saving-suggestions"><div class="empty">Your saving suggestions will appear here.</div></div>
-            </div>
-
-            <!-- ⏳ FEATURE 3: Life Energy Calculator Card -->
+            <!-- ⏳ FEATURE 3: Life Energy Calculator -->
             <div class="card life-energy-box">
-                <div class="life-energy-header">
-                    <h3 style="font-size: 1.1rem; display: flex; align-items: center; gap: 8px;">
-                        <i class="fa-solid fa-hourglass-half" style="color: #fbbf24;"></i> Life Energy Calculator
-                    </h3>
-                    <span class="life-badge">Your Money or Life</span>
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                    <h3 style="margin:0;"><i class="fa-solid fa-hourglass-half" style="color:#fbbf24;"></i> Life Energy Calculator</h3>
+                    <span style="font-size: 10px; background: rgba(251,191,36,0.2); color:#fbbf24; padding: 3px 8px; border-radius: 12px; font-weight: 700;">Money or Life</span>
                 </div>
 
                 <div class="wage-config-row">
-                    <div class="input-group">
-                        <label>Monthly Salary (₹):</label>
+                    <div>
+                        <label>Salary (₹/mo):</label>
                         <input type="number" id="cfg-salary" value="10000" oninput="updateHourlyWage()">
                     </div>
-                    <div class="input-group">
-                        <label>Working Hours/Week:</label>
+                    <div>
+                        <label>Hours/Week:</label>
                         <input type="number" id="cfg-hours" value="40" oninput="updateHourlyWage()">
                     </div>
                 </div>
 
                 <div class="hourly-wage-display">
-                    <span style="font-size: 0.85rem; color: #94a3b8;">Your Real Hourly Wage:</span>
+                    <span style="font-size: 12px; color: var(--muted);">Real Hourly Wage:</span>
                     <span class="wage" id="lbl-hourly-wage">₹58 / hr</span>
                 </div>
 
                 <div class="life-stats-grid">
                     <div class="life-stat-mini">
                         <div class="num" id="life-hours-spent">0.0 hrs</div>
-                        <div class="sub">Life Worked for Expenses</div>
+                        <div class="sub">Life Given for Expenses</div>
                     </div>
                     <div class="life-stat-mini">
                         <div class="num" id="life-days-spent">0.0 Days</div>
-                        <div class="sub">Full Working Days Gone</div>
+                        <div class="sub">Working Days Gone</div>
                     </div>
                 </div>
 
                 <!-- Purchase Simulator -->
                 <div class="purchase-simulator">
-                    <div class="simulator-title">
-                        <i class="fa-solid fa-cart-shopping"></i> "Khareedne se pehle socho" Reality Check
-                    </div>
+                    <span style="font-size: 11px; font-weight: 700; color: var(--muted); display: block; margin-bottom: 6px;">
+                        <i class="fa-solid fa-cart-shopping"></i> "Khareedne se pehle socho" Check
+                    </span>
                     <div class="simulator-row">
-                        <input type="number" id="sim-price" placeholder="Item Price (e.g. 89999 for iPhone)">
-                        <button class="btn-outline" style="background: rgba(251,191,36,0.15); border-color: rgba(251,191,36,0.4); color: #fbbf24; font-weight:600;" onclick="checkItemLifeEnergy()">Check Cost</button>
+                        <input type="number" id="sim-price" placeholder="Price (e.g. 89999 for iPhone)">
+                        <button class="btn-outline" style="background: rgba(251,191,36,0.15); border-color: rgba(251,191,36,0.3); color: #fbbf24;" onclick="checkItemLifeEnergy()">Cost</button>
                     </div>
                     <div id="sim-result" class="simulator-result"></div>
                 </div>
             </div>
 
-            <!-- Financial Fufaji -->
-            <div class="card fufaji-card">
-                <h3>🤖 Financial Fufaji <span class="fufaji-badge">SAVAGE MODE</span></h3>
-                <div class="fufaji-box">
-                    <div class="fufaji-avatar">👨🏻‍🦳</div>
-                    <div class="fufaji-bubble">
-                        <p id="fufaji-text">Fufaji hisaab dekh rahe hain...</p>
-                        <div class="savage-meter-bg"><div id="savage-fill" class="savage-meter-fill"></div></div>
-                        <div class="fufaji-footer">
-                            <span id="savage-label" class="savage-label">Savage Level: 0%</span>
-                            <div style="display:flex; gap:6px;">
-                                <button class="fufaji-btn" onclick="speakFufaji()" title="Fufaji ko suno">🔊</button>
-                                <button class="fufaji-btn-main" onclick="generateFufajiRoast(true)">🔄 Nayi Beizzati</button>
-                            </div>
-                        </div>
+            <!-- Savings Goals Card -->
+            <div class="card">
+                <h3><i class="fa-solid fa-bullseye"></i> Savings Goals</h3>
+                <form id="goal-form">
+                    <div class="form-group">
+                        <input type="text" id="goal-name" placeholder="Goal Name (e.g. Laptop)" maxlength="60" required>
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;" class="form-group">
+                        <input type="number" id="goal-target" placeholder="Target (₹)" min="1" required>
+                        <input type="number" id="goal-saved" placeholder="Saved (₹)" min="0" value="0" required>
+                    </div>
+                    <button type="submit" class="submit-btn" style="background: rgba(255,255,255,0.06); border: 1px solid var(--border);">+ Add Goal</button>
+                </form>
+                <div id="savings-goals-list" style="margin-top: 10px;"></div>
+            </div>
+
+        </div>
+
+        <!-- RIGHT COLUMN: Transactions, Insights & Visual Analytics -->
+        <div class="col-right">
+            
+            <!-- Transaction History Card -->
+            <div class="card">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                    <h3 style="margin:0;"><i class="fa-solid fa-clock-rotate-left"></i> Recent Transactions</h3>
+                    <span style="font-size: 11px; color: #fbbf24; font-weight: 700;">⏳ = Life Hours Spent</span>
+                </div>
+                <div class="list-controls">
+                    <input type="text" id="search" placeholder="Search transactions...">
+                    <select id="filter-cat" style="max-width: 170px;">
+                        <option value="All">All Categories</option>
+                        <option value="Food">Food</option>
+                        <option value="Travel">Travel</option>
+                        <option value="Bills">Bills</option>
+                        <option value="Shopping">Shopping</option>
+                        <option value="Study">Study</option>
+                        <option value="Pocket Money">Pocket Money</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                <div class="tx-list" id="tx-list"></div>
+            </div>
+
+            <!-- Side-By-Side: Smart Insights & Category Breakdown -->
+            <div class="right-subgrid">
+                <div class="card">
+                    <h3><i class="fa-solid fa-chart-pie"></i> Spending by Category</h3>
+                    <div id="category-breakdown"></div>
+                </div>
+
+                <div class="card">
+                    <h3><i class="fa-solid fa-lightbulb"></i> Smart Insights</h3>
+                    <div id="spending-insights"><div class="empty">No data yet.</div></div>
+                    <div id="saving-suggestions" style="margin-top: 10px;"></div>
+                </div>
+            </div>
+
+            <!-- Financial Analytics Charts (Side-By-Side Clean Row) -->
+            <div class="card">
+                <h3><i class="fa-solid fa-chart-line"></i> Visual Analytics</h3>
+                <div class="charts-grid">
+                    <div>
+                        <span style="font-size: 11px; color: var(--muted); font-weight: 700;">Monthly Expense</span>
+                        <canvas id="monthlyExpenseChart"></canvas>
+                    </div>
+                    <div>
+                        <span style="font-size: 11px; color: var(--muted); font-weight: 700;">Category Doughnut</span>
+                        <canvas id="categoryChart"></canvas>
+                    </div>
+                    <div>
+                        <span style="font-size: 11px; color: var(--muted); font-weight: 700;">Income vs Expense</span>
+                        <canvas id="incomeExpenseChart"></canvas>
                     </div>
                 </div>
             </div>
 
-            <!-- Savings Goals -->
-            <div class="card">
-                <h3>🎯 Savings Goals</h3>
-                <form id="goal-form">
-                    <div class="form-group">
-                        <label for="goal-name">Goal Name</label>
-                        <input type="text" id="goal-name" placeholder="e.g. Buy a Laptop" maxlength="60" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="goal-target">Target Amount (₹)</label>
-                        <input type="number" id="goal-target" placeholder="e.g. 60000" min="1" step="0.01" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="goal-saved">Already Saved (₹)</label>
-                        <input type="number" id="goal-saved" placeholder="e.g. 15000" min="0" step="0.01" value="0" required>
-                    </div>
-                    <button type="submit" class="submit-btn">+ Add Saving Goal</button>
-                </form>
-                <div id="savings-goals-list"><div class="empty">Your savings goals will appear here.</div></div>
-            </div>
         </div>
 
-        <!-- Transaction History -->
-        <div class="card">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
-                <h3 style="margin:0;">Transaction History</h3>
-                <span style="font-size: 11px; color: #fbbf24; font-weight: 600;">⏳ = Life Hours Spent</span>
-            </div>
-            <div class="list-controls">
-                <input type="text" id="search" placeholder="Search transactions...">
-                <select id="filter-cat">
-                    <option value="All">All Categories</option>
-                    <option value="Food">Food</option>
-                    <option value="Travel">Travel</option>
-                    <option value="Bills">Bills</option>
-                    <option value="Shopping">Shopping</option>
-                    <option value="Study">Study</option>
-                    <option value="Pocket Money">Pocket Money</option>
-                    <option value="Other">Other</option>
-                </select>
-            </div>
-            <div class="tx-list" id="tx-list"></div>
-        </div>
     </div>
 </div>
 
 <!-- Magic SMS Modal -->
 <div id="sms-modal" class="sms-modal-overlay" onclick="if(event.target===this) closeSMSModal()">
     <div class="sms-modal">
-        <div class="sms-modal-header">
-            <h3>🪄 Magic SMS Paste</h3>
-            <button class="sms-close" onclick="closeSMSModal()">✕</button>
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+            <h3 style="margin:0;">🪄 Magic SMS Paste</h3>
+            <button class="del-btn" onclick="closeSMSModal()">✕</button>
         </div>
-        <p class="sms-hint">GPay / PhonePe / Bank ka SMS yahan paste karo. Jaise:<br><i>"You paid ₹250 to SWIGGY using Google Pay"</i></p>
-        <textarea id="sms-input" class="sms-textarea" placeholder="SMS yahan paste karo..."></textarea>
+        <p style="font-size: 11px; color: var(--muted); margin-bottom: 10px;">
+            GPay / PhonePe / Bank SMS paste karo:<br><i>"You paid ₹250 to SWIGGY on 14-Oct"</i>
+        </p>
+        <textarea id="sms-input" class="sms-textarea" placeholder="Paste SMS here..."></textarea>
         <div id="sms-preview" class="sms-preview" style="display:none;"></div>
-        <div class="sms-modal-actions">
-            <button class="sms-parse-btn" onclick="parseSMSMagic()">🔍 Parse SMS</button>
-            <button id="sms-save-btn" class="sms-save-btn" onclick="confirmSMSEntry()" style="display:none;">✅ Confirm & Save</button>
+        <div style="display: flex; gap: 8px; margin-top: 12px;">
+            <button class="submit-btn" onclick="parseSMSMagic()">🔍 Parse SMS</button>
+            <button id="sms-save-btn" class="submit-btn" style="background: var(--green); display:none;" onclick="confirmSMSEntry()">✅ Confirm & Save</button>
         </div>
     </div>
 </div>
@@ -1305,7 +1236,7 @@
         return (amount / hourlyWage).toFixed(1);
     }
 
-    /* === CHARTS, FUFAJI & SUGGESTIONS === */
+    /* === CHARTS & RENDER ENGINE === */
     function renderInsights(monthlyTransactions, monthlyTotal) {
         const insightDiv = document.getElementById('spending-insights');
         const categories = {};
@@ -1314,23 +1245,15 @@
         });
         const entries = Object.entries(categories).sort((a, b) => b[1] - a[1]);
         if (entries.length === 0) {
-            insightDiv.innerHTML = '<div class="empty">Add some expenses to see your insights!</div>';
+            insightDiv.innerHTML = '<div class="empty">Add expenses to see insights.</div>';
             return;
         }
         const [topCategory, topAmount] = entries[0];
         const share = Math.round((topAmount / monthlyTotal) * 100);
         insightDiv.innerHTML = `
-            <div class="cat-item">
-                <div class="cat-header">
-                    <span>${icons[topCategory] || '📦'} Highest Spending</span>
-                    <strong>${escapeHTML(topCategory)}</strong>
-                </div>
-                <p style="margin-top:10px; color:var(--muted); font-size:13px;">
-                    You spent ₹${formatMoney(topAmount)} on ${escapeHTML(topCategory)} this month.
-                </p>
-                <p style="margin-top:8px; font-size:13px;">
-                    This is ${share}% of your monthly expenses.
-                </p>
+            <div style="font-size: 12px; line-height: 1.5;">
+                Top Spending: <b>${escapeHTML(topCategory)}</b> (₹${formatMoney(topAmount)}).<br>
+                Ye aapke kul kharche ka <b>${share}%</b> hai.
             </div>
         `;
     }
@@ -1338,31 +1261,17 @@
     function renderSavingSuggestions(monthlyTransactions, monthlyTotal) {
         const savingDiv = document.getElementById('saving-suggestions');
         const budgetUsedPct = monthlyBudget > 0 ? Math.round((monthlyTotal / monthlyBudget) * 100) : 0;
-        const messages = [];
+        let msg = "";
         if (monthlyTotal === 0) {
-            messages.push('🌱 No expenses this month yet. Start tracking to get saving suggestions!');
+            msg = '🌱 Is mahine abhi tak koi kharcha nahi hua!';
+        } else if (monthlyTotal > monthlyBudget) {
+            msg = `⚠️ Budget se ₹${formatMoney(monthlyTotal - monthlyBudget)} zyada kharcha ho chuka hai!`;
+        } else if (budgetUsedPct >= 85) {
+            msg = '⚠️ Savdhaan! 85% se zyada budget khatam ho gaya hai.';
         } else {
-            if (monthlyTotal > monthlyBudget) {
-                messages.push(`⚠️ You have exceeded your monthly budget by ₹${formatMoney(monthlyTotal - monthlyBudget)}. Try reducing non-essential expenses.`);
-            } else if (budgetUsedPct >= 85) {
-                messages.push('⚠️ You have used most of your monthly budget. Be careful with unnecessary spending.');
-            } else if (budgetUsedPct >= 60) {
-                messages.push('💡 You have used over 60% of your budget. Keep an eye on your expenses.');
-            } else {
-                messages.push('✅ Your spending is within control. Keep saving!');
-            }
-            const categories = {};
-            monthlyTransactions.forEach(t => {
-                categories[t.category] = (categories[t.category] || 0) + t.amount;
-            });
-            const entries = Object.entries(categories).sort((a, b) => b[1] - a[1]);
-            if (entries.length > 0) {
-                const [topCategory, topAmount] = entries[0];
-                const possibleSaving = Math.round(topAmount * 0.10);
-                messages.push(`💰 Your highest spending is on ${escapeHTML(topCategory)} (₹${formatMoney(topAmount)}). Try reducing it by 10% to save around ₹${formatMoney(possibleSaving)}.`);
-            }
+            msg = '✅ Spending control me hai. Aise hi save karte raho!';
         }
-        savingDiv.innerHTML = messages.map(message => `<p class="suggestion">${message}</p>`).join('');
+        savingDiv.innerHTML = `<p style="font-size: 11px; color: var(--muted);">${msg}</p>`;
     }
 
     function saveGoals() {
@@ -1375,10 +1284,7 @@
         const name = document.getElementById('goal-name').value.trim();
         const target = Number(document.getElementById('goal-target').value);
         const saved = Number(document.getElementById('goal-saved').value);
-        if (!name || !Number.isFinite(target) || !Number.isFinite(saved) || target <= 0 || saved < 0 || saved > target) {
-            alert('Please enter valid goal details!');
-            return;
-        }
+        if (!name || target <= 0) return;
         savingGoals.push({
             id: Date.now() + Math.random(),
             name: name,
@@ -1387,31 +1293,32 @@
         });
         saveGoals();
         this.reset();
-        document.getElementById('goal-saved').value = 0;
         renderSavingGoals();
     });
 
     function renderSavingGoals() {
         const goalsDiv = document.getElementById('savings-goals-list');
         if (savingGoals.length === 0) {
-            goalsDiv.innerHTML = `<div class="empty">Your savings goals will appear here.</div>`;
+            goalsDiv.innerHTML = `<div class="empty">No goals added yet.</div>`;
             return;
         }
         goalsDiv.innerHTML = savingGoals.map(goal => {
             const percentage = Math.min(100, Math.round((goal.saved / goal.target) * 100));
-            const remaining = Math.max(0, goal.target - goal.saved);
             return `
-                <div class="goal-item">
-                    <h4>${escapeHTML(goal.name)}</h4>
-                    <p>₹${formatMoney(goal.saved)} saved / ₹${formatMoney(goal.target)}</p>
-                    <div class="goal-progress-bg">
-                        <div class="goal-progress-fill" style="width: ${percentage}%;"></div>
+                <div style="background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 8px; padding: 10px; margin-bottom: 8px;">
+                    <div style="display:flex; justify-content:space-between; font-size:12px; font-weight:700;">
+                        <span>${escapeHTML(goal.name)}</span>
+                        <span>${percentage}%</span>
                     </div>
-                    <p>${percentage}% completed</p>
-                    <p>${remaining === 0 ? '🎉 Goal Completed!' : '₹' + formatMoney(remaining) + ' remaining'}</p>
-                    <div class="goal-actions">
-                        <button type="button" onclick="updateSavingGoal(${goal.id})">Update Savings</button>
-                        <button type="button" onclick="deleteSavingGoal(${goal.id})">Delete Goal</button>
+                    <div class="cat-bar-bg" style="margin: 6px 0;">
+                        <div class="cat-bar-fill" style="width: ${percentage}%; background: var(--green);"></div>
+                    </div>
+                    <div style="display:flex; justify-content:space-between; align-items:center; font-size:10px; color:var(--muted);">
+                        <span>₹${formatMoney(goal.saved)} / ₹${formatMoney(goal.target)}</span>
+                        <div>
+                            <button type="button" style="background:none;border:none;color:#38bdf8;" onclick="updateSavingGoal(${goal.id})">Edit</button>
+                            <button type="button" style="background:none;border:none;color:var(--red);margin-left:6px;" onclick="deleteSavingGoal(${goal.id})">✕</button>
+                        </div>
                     </div>
                 </div>
             `;
@@ -1421,20 +1328,14 @@
     function updateSavingGoal(id) {
         const goal = savingGoals.find(g => g.id === id);
         if (!goal) return;
-        const newAmount = prompt('Enter your total saved amount:', goal.saved);
-        if (newAmount === null || newAmount.trim() === '') return;
-        const amount = Number(newAmount);
-        if (!Number.isFinite(amount) || amount < 0 || amount > goal.target) {
-            alert('Please enter a valid amount within your target!');
-            return;
-        }
-        goal.saved = amount;
+        const newAmount = prompt('Enter your saved amount:', goal.saved);
+        if (newAmount === null) return;
+        goal.saved = Number(newAmount) || 0;
         saveGoals();
         renderSavingGoals();
     }
 
     function deleteSavingGoal(id) {
-        if (!confirm('Are you sure you want to delete this goal?')) return;
         savingGoals = savingGoals.filter(goal => goal.id !== id);
         saveGoals();
         renderSavingGoals();
@@ -1442,15 +1343,11 @@
 
     function escapeHTML(value) {
         return String(value).replace(/[&<>"']/g, char => ({
-            '&': '&amp;',
-            '<': '&lt;',
-            '>': '&gt;',
-            '"': '&quot;',
-            "'": '&#39;'
+            '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
         })[char]);
     }
 
-    // Charts
+    // Chart.js Instances
     let monthlyExpenseChart = null;
     let categoryChart = null;
     let incomeExpenseChart = null;
@@ -1459,7 +1356,7 @@
         const labels = [];
         const monthlyTotals = [];
         const now = new Date();
-        for (let i = 5; i >= 0; i--) {
+        for (let i = 4; i >= 0; i--) {
             const date = new Date(now.getFullYear(), now.getMonth() - i, 1);
             labels.push(date.toLocaleString('en-IN', { month: 'short' }));
             const total = transactions.filter(t => {
@@ -1476,18 +1373,18 @@
             data: {
                 labels: labels,
                 datasets: [{
-                    label: 'Monthly Expense (₹)',
+                    label: 'Expense (₹)',
                     data: monthlyTotals,
                     backgroundColor: '#6366f1',
-                    borderRadius: 8
+                    borderRadius: 6
                 }]
             },
             options: {
                 responsive: true,
-                plugins: { legend: { labels: { color: '#f8fafc' } } },
+                plugins: { legend: { display: false } },
                 scales: {
-                    x: { ticks: { color: '#94a3b8' }, grid: { display: false } },
-                    y: { beginAtZero: true, ticks: { color: '#94a3b8' }, grid: { color: 'rgba(255,255,255,0.08)' } }
+                    x: { ticks: { color: '#94a3b8', font: { size: 10 } }, grid: { display: false } },
+                    y: { beginAtZero: true, ticks: { color: '#94a3b8', font: { size: 10 } }, grid: { color: 'rgba(255,255,255,0.05)' } }
                 }
             }
         });
@@ -1509,14 +1406,13 @@
                 labels: labels.length ? labels : ['No Expense'],
                 datasets: [{
                     data: data.length ? data : [1],
-                    backgroundColor: ['#6366f1', '#10b981', '#f43f5e', '#f59e0b', '#8b5cf6', '#06b6d4', '#64748b'],
-                    borderWidth: 2,
-                    borderColor: '#151b2b'
+                    backgroundColor: ['#6366f1', '#10b981', '#f43f5e', '#f59e0b', '#8b5cf6', '#06b6d4'],
+                    borderWidth: 0
                 }]
             },
             options: {
                 responsive: true,
-                plugins: { legend: { position: 'bottom', labels: { color: '#f8fafc', padding: 12 } } }
+                plugins: { legend: { position: 'bottom', labels: { color: '#94a3b8', font: { size: 10 }, boxWidth: 10 } } }
             }
         });
     }
@@ -1526,7 +1422,7 @@
         const incData = [];
         const expData = [];
         const now = new Date();
-        for (let i = 5; i >= 0; i--) {
+        for (let i = 4; i >= 0; i--) {
             const date = new Date(now.getFullYear(), now.getMonth() - i, 1);
             labels.push(date.toLocaleString('en-IN', { month: 'short' }));
             const mInc = transactions.filter(t => {
@@ -1548,16 +1444,16 @@
             data: {
                 labels: labels,
                 datasets: [
-                    { label: 'Income (₹)', data: incData, backgroundColor: '#10b981', borderRadius: 6 },
-                    { label: 'Expense (₹)', data: expData, backgroundColor: '#f43f5e', borderRadius: 6 }
+                    { label: 'Income', data: incData, backgroundColor: '#10b981', borderRadius: 4 },
+                    { label: 'Expense', data: expData, backgroundColor: '#f43f5e', borderRadius: 4 }
                 ]
             },
             options: {
                 responsive: true,
-                plugins: { legend: { labels: { color: '#f8fafc' } } },
+                plugins: { legend: { display: false } },
                 scales: {
-                    x: { ticks: { color: '#94a3b8' }, grid: { display: false } },
-                    y: { beginAtZero: true, ticks: { color: '#94a3b8' }, grid: { color: 'rgba(255,255,255,0.08)' } }
+                    x: { ticks: { color: '#94a3b8', font: { size: 10 } }, grid: { display: false } },
+                    y: { beginAtZero: true, ticks: { color: '#94a3b8', font: { size: 10 } }, grid: { color: 'rgba(255,255,255,0.05)' } }
                 }
             }
         });
@@ -1586,84 +1482,36 @@
         if (total === 0) {
             savage = 5;
             roast = pickRandom([
-                "Arey wah beta! Is mahine kharcha ZERO? Ya toh tum sanyasi ban gaye ho, ya app kholna bhool gaye ho. 🤨",
-                "Kharcha zero dekh ke aankh me aansu aa gaye. Fufaji proud hai! Par sach batao, mummy ke paise se to nahi kha rahe? 😏",
-                "Zero kharcha? Sharma ji ke bete ko bhi peeche chhod diya! Aise hi rahe to Ambani tumse loan lenge. 😎"
+                "Arey wah! Is mahine kharcha ZERO? Ya sanyasi ban gaye ho ya mummy ke paise se party ho rahi hai? 😏",
+                "Zero kharcha dekh ke fufaji ke aankh me aansu aa gaye! Par sach batao, udhaar pe chal rahe ho na? 😂"
             ]);
         } else {
             const catTotals = {};
             tx.forEach(t => { catTotals[t.category] = (catTotals[t.category] || 0) + Number(t.amount); });
             const sorted = Object.entries(catTotals).sort((a,b) => b[1] - a[1]);
             const topCat = sorted.length ? sorted[0][0] : 'Other';
-            const topAmt = sorted.length ? sorted[0][1] : 0;
-            const topAmtStr = "₹" + formatMoney(topAmt);
-            const share = Math.round((topAmt / total) * 100);
-            if (pct > 100) savage = 96;
-            else if (pct >= 85) savage = 82;
-            else if (pct >= 60) savage = 65;
-            else savage = 35;
+            const topAmtStr = "₹" + formatMoney(sorted.length ? sorted[0][1] : 0);
+
             if (pct > 100) {
-                const over = "₹" + formatMoney(total - monthlyBudget);
-                roast = pickRandom([
-                    `Badhai ho! Budget aise toda jaise padosi ka beta record todta hai. ${over} zyada kharcha! Ab mahine end tak Maggi khao. 🍜`,
-                    `Beta budget ${pct}% cross! Fufaji ki chappal yaad karo, ab wahi bachegi. ${over} ka hisaab kaun dega? 😡`,
-                    `Itna kharcha? RBI tumko dekh ke interest rate badha degi. ${over} over-budget, ab chai-sutta sab band! ☕🚫`
-                ]);
+                savage = 98;
+                roast = `Budget aise toda jaise padosi ka record! Mahine end tak paani peeke guzaara karna ab! 😡`;
+            } else if (topCat === 'Food') {
+                savage = 85;
+                roast = `${topAmtStr} sirf khane pe? Swiggy walo ne tumhare naam pe nayi delivery bike khareed li beta! 🍔`;
+            } else if (topCat === 'Shopping') {
+                savage = 90;
+                roast = `Shopping pe ${topAmtStr}? Almari khologe to kapde chillayenge - bas kar malik! 🛍️`;
             } else {
-                if (topCat === 'Food') {
-                    roast = pickRandom([
-                        `${topAmtStr} sirf khane pe? Beta Swiggy wale ne tumhare naam ki plate lagwa di hai - 'Permanent Customer'. 🍔`,
-                        `Zomato Gold lene se ameer nahi bante beta! ${topAmtStr} uda diye pet-puja me. Pet bhi bolega - bas kar pagle! 😂`,
-                        `Food pe ${share}% paisa? MasterChef dekh-dekh ke order karte ho kya? Ghar ki dal yaad karo beta. 🍲`
-                    ]);
-                } else if (topCat === 'Travel') {
-                    roast = pickRandom([
-                        `Travel pe ${topAmtStr}? Ola-Uber walo se bol do tumko EMI pe auto hi de de. 🚕`,
-                        `Itna ghumte ho, Google Maps tumse direction poochta hoga. ${topAmtStr} petrol me uda diye! 🗺️`,
-                        `Beta ${topAmtStr} travel me? Paidal chalo, sehat bhi banegi aur paisa bhi bachega. Fufaji morning walk pe jaate hai. 🚶`
-                    ]);
-                } else if (topCat === 'Shopping') {
-                    roast = pickRandom([
-                        `Shopping pe ${topAmtStr}?? Myntra ka sale tumhare liye Diwali se bada festival hai kya? 🛍️`,
-                        `Almari khologe to kapde chillayenge - malik ne phir kharid liya! ${topAmtStr} ka fashion? 😭`,
-                        `Beta sale me 50% OFF dekh ke 100% paisa waste kar diya. Ye kaisa maths hai? 🧮`
-                    ]);
-                } else if (topCat === 'Bills') {
-                    roast = pickRandom([
-                        `Bills me ${topAmtStr}?? Phone me recharge karte ho ya Jio ka tower kharid liya? 📱`,
-                        `Bijli ka bill itna? Ghar me AC chalate ho ya Bitcoin mine karte ho? ⚡`,
-                        `${topAmtStr} bills me! Beta recharge yearly karwa lo, Fufaji ka gyaan free hai par bill nahi. 💡`
-                    ]);
-                } else {
-                    roast = pickRandom([
-                        `${topCat} pe ${topAmtStr} uda diye? ${share}% paisa ek jagah! Thoda control karo beta, Fufaji ka BP high ho jayega. 🩺`,
-                        `Total ₹${formatMoney(total)} kharcha aur sabse bada hissa ${topCat} me? Hisab lagao, warna Fufaji lagayenge. 📝`,
-                        `Beta ${pct}% budget use ho gaya! ${topCat} tumhara pyaar hai kya? Thoda breakup kar lo kharche se. 💔`
-                    ]);
-                }
-                if (share >= 60) {
-                    roast += ` Aur suno, ${share}% paisa akela ${topCat} kha gaya!`;
-                }
+                savage = 65;
+                roast = `${topCat} pe ${topAmtStr} uda diye? Thoda control karo beta, fufaji ka BP high ho jayega! 🩺`;
             }
         }
-        const applyText = () => {
-            textEl.textContent = roast;
-            textEl.style.opacity = 1;
-        };
-        if (manual) {
-            textEl.style.opacity = 0;
-            setTimeout(applyText, 150);
-        } else {
-            applyText();
-        }
+        textEl.textContent = `"${roast}"`;
         if (fillEl) {
             fillEl.style.width = savage + '%';
-            fillEl.style.background = savage > 85 ? 'var(--red)' : savage > 60 ? 'var(--amber)' : 'var(--green)';
+            fillEl.style.background = savage > 80 ? 'var(--red)' : savage > 50 ? 'var(--amber)' : 'var(--green)';
         }
-        if (labelEl) {
-            let tag = savage > 85 ? 'Sharma Ji Wala Kaand' : savage > 60 ? 'Full Fufaji Mode' : savage > 30 ? 'Halka Savage' : 'Sanskari Baccha';
-            labelEl.textContent = `Savage Level: ${savage}% - ${tag}`;
-        }
+        if (labelEl) labelEl.textContent = `Savage: ${savage}%`;
     }
 
     function speakFufaji() {
@@ -1672,8 +1520,6 @@
             speechSynthesis.cancel();
             const u = new SpeechSynthesisUtterance(text);
             u.lang = 'hi-IN';
-            u.rate = 1;
-            u.pitch = 0.9;
             speechSynthesis.speak(u);
         } catch(e) {}
     }
@@ -1682,179 +1528,106 @@
     let tempParsedTx = null;
     function openSMSModal() {
         document.getElementById('sms-modal').classList.add('open');
-        setTimeout(() => {
-            const i = document.getElementById('sms-input');
-            if(i) i.focus();
-        }, 100);
+        setTimeout(() => document.getElementById('sms-input').focus(), 100);
     }
     function closeSMSModal() {
-        const m = document.getElementById('sms-modal');
-        if(m) m.classList.remove('open');
+        document.getElementById('sms-modal').classList.remove('open');
     }
-    function cleanMerchantName(s) {
-        if(!s) return null;
-        s = s.trim().replace(/\s+/g,' ');
-        s = s.split(/\s+on\s+/i)[0];
-        s = s.split(/\s+using\s+/i)[0];
-        s = s.split(/\s+via\s+/i)[0];
-        s = s.split(/\s+UPI/i)[0];
-        s = s.split(/\s+for\s+/i)[0];
-        s = s.replace(/[\.\-,;]+$/,'').trim();
-        if(s.length < 2 || s.length > 30) return null;
-        if(/^\d+$/.test(s)) return null;
-        if(/^(the|and|with|from)$/i.test(s)) return null;
-        return s;
-    }
+
     function parseSMSMagic() {
-        const rawEl = document.getElementById('sms-input');
+        const raw = (document.getElementById('sms-input').value || '').trim();
         const preview = document.getElementById('sms-preview');
         const saveBtn = document.getElementById('sms-save-btn');
-        const raw = (rawEl.value || '').trim();
-        if(!raw) {
-            alert('Pehle SMS paste karo bhai!');
-            return;
-        }
-        let amtMatch = raw.match(/(?:Rs\.?|₹|INR|Amount(?:\s+of)?)\s*([\d,]+(?:\.\d{1,2})?)/i);
-        if(!amtMatch) {
-            amtMatch = raw.match(/(?:debited|credited|paid|received|sent)\s+(?:by|with|of)?\s*([\d,]+(?:\.\d{1,2})?)/i);
-        }
-        if(!amtMatch) {
+        if (!raw) return alert('Pehle SMS paste karo!');
+
+        let amtMatch = raw.match(/(?:Rs\.?|₹|INR)\s*([\d,]+(?:\.\d{1,2})?)/i);
+        if (!amtMatch) amtMatch = raw.match(/(?:debited|paid|spent)\s*(?:by|of)?\s*([\d,]+(?:\.\d{1,2})?)/i);
+
+        if (!amtMatch) {
             preview.style.display = 'block';
-            preview.style.background = 'rgba(244,63,94,0.1)';
-            preview.style.borderColor = 'rgba(244,63,94,0.3)';
-            preview.innerHTML = '❌ Amount nahi mila! SMS me Rs / ₹ hona chahiye. Jaise: <b>You paid ₹250 to Swiggy</b>';
-            saveBtn.style.display = 'none';
-            tempParsedTx = null;
+            preview.innerHTML = '❌ Amount nahi detect hua!';
             return;
         }
-        const amount = parseFloat(amtMatch[1].replace(/,/g,''));
-        if(!Number.isFinite(amount) || amount <= 0) {
-            alert('Amount samajh nahi aaya!');
-            return;
-        }
-        let type = 'expense';
-        if(/received|credited|refund|cashback|added|payment received/i.test(raw)) type = 'income';
-        let merchant = null;
-        const patterns = [
-            /paid\s+to\s+([A-Za-z0-9 &._\-]{2,30})/i,
-            /payment\s+to\s+([A-Za-z0-9 &._\-]{2,30})/i,
-            /sent\s+to\s+([A-Za-z0-9 &._\-]{2,30})/i,
-            /received\s+from\s+([A-Za-z0-9 &._\-]{2,30})/i,
-            /from\s+([A-Za-z0-9 &._\-]{2,30})\s+on/i,
-            /\bat\s+([A-Za-z0-9 &._\-]{2,25})(?:\s+on|\s+for|\s+using|\.|,|$)/i,
-            /\bto\s+([A-Z][A-Z0-9 &]{2,25})(?:\s+on|\s+using|\s+via|\s+UPI|\.|,|$)/,
-            /\bto\s+([a-zA-Z][a-zA-Z0-9 ]{1,24})(?:\s+on|\s+using|\s+via|\.|,|$)/i
-        ];
-        for(let rx of patterns) {
-            const m = raw.match(rx);
-            if(m && m[1]) {
-                const c = cleanMerchantName(m[1]);
-                if(c) { merchant = c; break; }
-            }
-        }
-        if(!merchant) merchant = type === 'income' ? 'SMS Income' : 'SMS Expense';
-        merchant = merchant.charAt(0).toUpperCase() + merchant.slice(1);
-        const lower = (raw + ' ' + merchant).toLowerCase();
-        let category = type === 'income' ? 'Pocket Money' : 'Other';
-        if(/swiggy|zomato|pizza|burger|food|restaurant|cafe|chai|dining|canteen|dominos|kfc|mcdonald|eats|biryani/.test(lower)) category = 'Food';
-        else if(/ola|uber|metro|petrol|diesel|fuel|railway|irctc|bus|rapido|travel|trip|cab|auto|parking|toll|fastag/.test(lower)) category = 'Travel';
-        else if(/jio|airtel|vodafone|recharge|electricity|bill|bses|wifi|broadband|dth|postpaid|gas/.test(lower)) category = 'Bills';
-        else if(/amazon|flipkart|myntra|shopping|mart|store|ajio|meesho|decathlon/.test(lower)) category = 'Shopping';
-        else if(/book|course|udemy|college|school|fees|study|tuition/.test(lower)) category = 'Study';
-        
-        tempParsedTx = {
-            title: merchant,
-            amount: amount,
-            category: category,
-            type: type,
-            date: getTodayDate()
-        };
+
+        const amount = parseFloat(amtMatch[1].replace(/,/g, ''));
+        let type = /credited|received/i.test(raw) ? 'income' : 'expense';
+        let desc = 'UPI Payment';
+        let category = 'Other';
+
+        const m = raw.match(/(?:to|at|vpa)\s+([A-Za-z0-9\s._-]+?)(?:\s+on|\s+ref|\.|\,|$)/i);
+        if (m && m[1]) desc = m[1].trim().substring(0, 25);
+
+        const lower = raw.toLowerCase();
+        if (/swiggy|zomato|food|chai|restaurant/.test(lower)) category = 'Food';
+        else if (/uber|ola|metro|petrol/.test(lower)) category = 'Travel';
+        else if (/amazon|flipkart|myntra/.test(lower)) category = 'Shopping';
+        else if (/recharge|bill|electricity/.test(lower)) category = 'Bills';
+
+        tempParsedTx = { title: desc, amount: amount, category: category, type: type, date: getTodayDate() };
         preview.style.display = 'block';
-        preview.style.background = type === 'income' ? 'rgba(16,185,129,0.1)' : 'rgba(244,63,94,0.08)';
-        preview.style.borderColor = type === 'income' ? 'rgba(16,185,129,0.3)' : 'rgba(244,63,94,0.3)';
-        preview.innerHTML = `✅ <b>Samajh gaya!</b><br>📌 <b>${escapeHTML(merchant)}</b> • ${type==='income'?'+':'-'}₹${formatMoney(amount)}<br>📂 ${category} • ${type.toUpperCase()} • ${tempParsedTx.date}<br><span style="font-size:11px;color:var(--muted);">Sahi lage toh Confirm & Save dabao</span>`;
+        preview.innerHTML = `✅ <b>${desc}</b> • ₹${formatMoney(amount)} (${category})`;
         saveBtn.style.display = 'block';
     }
 
     function confirmSMSEntry() {
-        if(!tempParsedTx) return;
+        if (!tempParsedTx) return;
         transactions.unshift({
             id: Date.now() + Math.random(),
-            title: tempParsedTx.title,
-            amount: tempParsedTx.amount,
-            category: tempParsedTx.category,
-            date: tempParsedTx.date,
-            type: tempParsedTx.type
+            ...tempParsedTx
         });
         saveAndRender();
         document.getElementById('sms-input').value = '';
         document.getElementById('sms-preview').style.display = 'none';
         document.getElementById('sms-save-btn').style.display = 'none';
-        tempParsedTx = null;
         closeSMSModal();
     }
 
-    // ================= MAIN RENDER FUNCTION =================
+    // ================= MAIN RENDER ENGINE =================
     function render() {
         const inc = transactions.filter(t => t.type === 'income').reduce((a, b) => a + Number(b.amount), 0);
         const exp = transactions.filter(t => t.type === 'expense').reduce((a, b) => a + Number(b.amount), 0);
         const bal = inc - exp;
+
         document.getElementById('balance').textContent = '₹' + formatMoney(bal);
         document.getElementById('income').textContent = '+₹' + formatMoney(inc);
         document.getElementById('expense').textContent = '-₹' + formatMoney(exp);
 
         const now = new Date();
-        const month = now.getMonth();
-        const year = now.getFullYear();
         const monthlyTransactions = transactions.filter(t => {
             const [txYear, txMonth] = t.date.split('-').map(Number);
-            return t.type === 'expense' && (txMonth - 1) === month && txYear === year;
+            return t.type === 'expense' && (txMonth - 1) === now.getMonth() && txYear === now.getFullYear();
         });
         const monthlyExpense = monthlyTransactions.reduce((a, b) => a + Number(b.amount), 0);
         document.getElementById('budget-label').textContent = '₹' + formatMoney(monthlyBudget);
-        const remaining = monthlyBudget - monthlyExpense;
-        document.getElementById('budget-remaining').textContent = remaining >= 0
-            ? 'Remaining: ₹' + formatMoney(remaining)
-            : 'Over budget by: ₹' + formatMoney(Math.abs(remaining));
+
         const pct = monthlyBudget > 0 ? Math.round((monthlyExpense / monthlyBudget) * 100) : 0;
         document.getElementById('budget-pct').textContent = pct + '%';
         const fill = document.getElementById('budget-fill');
         fill.style.width = Math.min(pct, 100) + '%';
         fill.style.background = pct > 85 ? 'var(--red)' : pct > 60 ? 'var(--amber)' : 'var(--green)';
 
-        // Categories
+        // Category Breakdown
         const catTotals = {};
         transactions.filter(t => t.type === 'expense').forEach(t => {
             catTotals[t.category] = (catTotals[t.category] || 0) + Number(t.amount);
         });
         const catDiv = document.getElementById('category-breakdown');
+        catDiv.innerHTML = '';
         const entries = Object.entries(catTotals).sort((a, b) => b[1] - a[1]);
-        catDiv.replaceChildren();
         if (entries.length === 0) {
-            const empty = document.createElement('div');
-            empty.className = 'empty';
-            empty.textContent = 'No expenses added yet.';
-            catDiv.appendChild(empty);
+            catDiv.innerHTML = '<div class="empty">No expenses added yet.</div>';
         } else {
             entries.forEach(([cat, amt]) => {
                 const width = exp ? (amt / exp) * 100 : 0;
-                const item = document.createElement('div');
-                item.className = 'cat-item';
-                const heading = document.createElement('div');
-                heading.className = 'cat-header';
-                const name = document.createElement('span');
-                name.textContent = (icons[cat] || '📦') + ' ' + cat;
-                const value = document.createElement('span');
-                value.textContent = '₹' + formatMoney(amt) + ' (' + Math.round(width) + '%)';
-                heading.append(name, value);
-                const bar = document.createElement('div');
-                bar.className = 'cat-bar-bg';
-                const fillBar = document.createElement('div');
-                fillBar.className = 'cat-bar-fill';
-                fillBar.style.width = width + '%';
-                bar.appendChild(fillBar);
-                item.append(heading, bar);
-                catDiv.appendChild(item);
+                catDiv.innerHTML += `
+                    <div class="cat-item">
+                        <div class="cat-header">
+                            <span>${icons[cat] || '📦'} ${cat}</span>
+                            <b>₹${formatMoney(amt)} (${Math.round(width)}%)</b>
+                        </div>
+                        <div class="cat-bar-bg"><div class="cat-bar-fill" style="width:${width}%;"></div></div>
+                    </div>
+                `;
             });
         }
 
@@ -1867,7 +1640,7 @@
         renderIncomeExpenseChart();
         updateHourlyWage();
 
-        // Search and Filter & Transactions List Render
+        // Transaction History List
         const query = document.getElementById('search').value.toLowerCase();
         const filter = document.getElementById('filter-cat').value;
         const filtered = transactions.filter(t =>
@@ -1875,55 +1648,32 @@
             (filter === 'All' || t.category === filter)
         );
         const listDiv = document.getElementById('tx-list');
-        listDiv.replaceChildren();
+        listDiv.innerHTML = '';
+
         if (filtered.length === 0) {
-            const empty = document.createElement('div');
-            empty.className = 'empty';
-            empty.textContent = 'No transactions found.';
-            listDiv.appendChild(empty);
+            listDiv.innerHTML = '<div class="empty">No transactions found.</div>';
         } else {
             filtered.forEach(t => {
                 const isExpense = t.type === 'expense';
                 const hoursSpent = isExpense ? calculateExpenseHours(t.amount) : null;
-
-                const item = document.createElement('div');
-                item.className = 'tx-item';
-                const left = document.createElement('div');
-                left.className = 'tx-left';
-                const badge = document.createElement('div');
-                badge.className = 'tx-badge';
-                badge.textContent = icons[t.category] || '📦';
-                const details = document.createElement('div');
-                const title = document.createElement('div');
-                title.className = 'tx-title';
-                title.textContent = t.title;
-                const meta = document.createElement('div');
-                meta.className = 'tx-meta';
-                meta.textContent = t.category + ' • ' + t.date;
-                details.append(title, meta);
-                left.append(badge, details);
-
-                const right = document.createElement('div');
-                right.className = 'tx-right';
-
-                if (isExpense) {
-                    const lifeTag = document.createElement('span');
-                    lifeTag.className = 'tx-life-tag';
-                    lifeTag.textContent = `⏳ ${hoursSpent}h`;
-                    right.appendChild(lifeTag);
-                }
-
-                const amount = document.createElement('div');
-                amount.className = 'tx-amt ' + (isExpense ? 'red' : 'green');
-                amount.textContent = (isExpense ? '-' : '+') + '₹' + formatMoney(Number(t.amount));
-                const del = document.createElement('button');
-                del.className = 'del-btn';
-                del.textContent = '✕';
-                del.title = 'Delete transaction';
-                del.addEventListener('click', () => deleteTx(t.id));
-                right.append(amount, del);
-                item.append(left, right);
-                listDiv.appendChild(item);
+                listDiv.innerHTML += `
+                    <div class="tx-item">
+                        <div class="tx-left">
+                            <div class="tx-badge">${icons[t.category] || '📦'}</div>
+                            <div>
+                                <div class="tx-title">${escapeHTML(t.title)}</div>
+                                <div class="tx-meta">${t.category} • ${t.date}</div>
+                            </div>
+                        </div>
+                        <div class="tx-right">
+                            ${isExpense ? `<span class="tx-life-tag">⏳ ${hoursSpent}h</span>` : ''}
+                            <span class="tx-amt ${isExpense ? 'red' : 'green'}">
+                                ${isExpense ? '-' : '+'}₹${formatMoney(Number(t.amount))}
+                            </span>
+                            <button class="del-btn" onclick="deleteTx(${t.id})">✕</button>
+                        </div>
+                    </div>
+                `;
             });
         }
     }
@@ -1931,30 +1681,16 @@
     document.getElementById('search').addEventListener('input', render);
     document.getElementById('filter-cat').addEventListener('change', render);
 
-    // Profile Dropdown Controls
-    function toggleProfileMenu(event) {
-        if (event) event.stopPropagation();
-        const dropdown = document.getElementById('profile-dropdown');
-        if (dropdown) dropdown.classList.toggle('active');
+    function toggleProfileMenu(e) {
+        if (e) e.stopPropagation();
+        document.getElementById('profile-dropdown').classList.toggle('active');
     }
-    document.addEventListener('click', function(e) {
-        const dropdown = document.getElementById('profile-dropdown');
-        const trigger = document.querySelector('.profile-trigger');
-        if (dropdown && dropdown.classList.contains('active')) {
-            if (!trigger || !trigger.contains(e.target)) {
-                dropdown.classList.remove('active');
-            }
-        }
-    });
-    document.addEventListener('keydown', function(e) {
-        if (e.key === 'Escape') {
-            const d = document.getElementById('profile-dropdown');
-            if (d) d.classList.remove('active');
-            closeSMSModal();
-        }
+    document.addEventListener('click', () => {
+        const d = document.getElementById('profile-dropdown');
+        if (d) d.classList.remove('active');
     });
 
-    // ================= FIREBASE GOOGLE LOGIN & SYNC =================
+    // ================= FIREBASE AUTH & FIRESTORE =================
     const firebaseConfig = {
         apiKey: "AIzaSyAogFxSG_JvoqZ872jsvdkLjTYTrREkjOY",
         authDomain: "finflow-551ae.firebaseapp.com",
@@ -1965,24 +1701,18 @@
         measurementId: "G-HG8B9BY94V"
     };
 
-    if (!firebase.apps.length) {
-        firebase.initializeApp(firebaseConfig);
-    }
+    if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
     const auth = firebase.auth();
     const db = firebase.firestore();
     let currentUser = null;
 
     function loginWithGoogle() {
         const provider = new firebase.auth.GoogleAuthProvider();
-        auth.signInWithPopup(provider).catch(error => {
-            alert("Login Error: " + error.message);
-        });
+        auth.signInWithPopup(provider).catch(e => alert("Login Error: " + e.message));
     }
 
     function logoutGoogle() {
-        auth.signOut().then(() => {
-            location.reload();
-        });
+        auth.signOut().then(() => location.reload());
     }
 
     function syncToCloud() {
@@ -1993,24 +1723,19 @@
             monthlyBudget: monthlyBudget,
             lifeConfig: lifeConfig,
             updatedAt: new Date()
-        }, { merge: true }).catch(err => console.error("Cloud Sync Error:", err));
+        }, { merge: true });
     }
 
     auth.onAuthStateChanged(user => {
         const loginBtn = document.getElementById('btn-login');
         const profileDiv = document.getElementById('user-profile');
-        const avatar = document.getElementById('user-avatar');
-        const name = document.getElementById('user-name');
-        const dropEmail = document.getElementById('dropdown-email');
-        const dropdown = document.getElementById('profile-dropdown');
-
         if (user) {
             currentUser = user;
-            if (loginBtn) loginBtn.style.display = 'none';
-            if (profileDiv) profileDiv.style.display = 'inline-block';
-            if (avatar) avatar.src = user.photoURL || '';
-            if (name) name.textContent = user.displayName ? user.displayName.split(' ')[0] : 'User';
-            if (dropEmail) dropEmail.textContent = user.email || '';
+            loginBtn.style.display = 'none';
+            profileDiv.style.display = 'inline-block';
+            document.getElementById('user-avatar').src = user.photoURL || '';
+            document.getElementById('user-name').textContent = user.displayName ? user.displayName.split(' ')[0] : 'User';
+            document.getElementById('dropdown-email').textContent = user.email || '';
 
             db.collection('users').doc(user.uid).get().then(doc => {
                 if (doc.exists && doc.data().transactions) {
@@ -2018,30 +1743,20 @@
                     if (doc.data().savingGoals) savingGoals = doc.data().savingGoals;
                     if (doc.data().monthlyBudget) monthlyBudget = doc.data().monthlyBudget;
                     if (doc.data().lifeConfig) lifeConfig = doc.data().lifeConfig;
-                    
-                    localStorage.setItem('finflow_tx', JSON.stringify(transactions));
-                    localStorage.setItem('finflow_goals', JSON.stringify(savingGoals));
-                    localStorage.setItem('finflow_budget', monthlyBudget);
-                    localStorage.setItem('finflow_life_cfg', JSON.stringify(lifeConfig));
+                    saveAndRender();
                 } else {
                     syncToCloud();
                 }
                 render();
-            }).catch(err => {
-                console.error("Fetch Error:", err);
-                render();
             });
         } else {
             currentUser = null;
-            if (loginBtn) loginBtn.style.display = 'inline-block';
-            if (profileDiv) profileDiv.style.display = 'none';
-            if (dropdown) dropdown.classList.remove('active');
+            loginBtn.style.display = 'inline-block';
+            profileDiv.style.display = 'none';
         }
     });
 
-    // Initial render
     render();
 </script>
 </body>
 </html>
-
